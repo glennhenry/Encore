@@ -1,6 +1,6 @@
 import com.mongodb.kotlin.client.coroutine.MongoClient
 import com.mongodb.kotlin.client.coroutine.MongoDatabase
-import game.mongo.MongoCollections
+import game.core.mongo.MongoCollections
 import org.bson.Document
 
 const val CHANGE_ME_TEST_DB_NAME = "CHANGE_ME-test-DB"

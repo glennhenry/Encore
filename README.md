@@ -10,7 +10,7 @@ The framework is primarily created for private server development. It includes r
 
 An empty documentation site is also available to write reverse engineering findings.
 
-Encore [version info](https://github.com/glennhenry/Encore/blob/main/src/main/kotlin/encore/EncoreIdentity.kt): `1.3.2 (Rest)`
+Encore [version info](https://github.com/glennhenry/Encore/blob/main/src/main/kotlin/encore/EncoreIdentity.kt): `1.4.0 (Half-year anniversary)`
 
 ```
 readme template
@@ -29,8 +29,8 @@ Made with [Encore](https://github.com/glennhenry/Encore).
 Server files to edit:
 
 - `venue.xml`, `venue.secret.xml` app configuration
-  - `src/main/kotlin/game/config/CustomConfig.kt` define custom configs
-  - `src/main/kotlin/game/config/SecretConfig.kt` define secret configs
+  - `src/main/kotlin/game/core/config/CustomConfig.kt` define custom configs
+  - `src/main/kotlin/game/core/config/SecretConfig.kt` define secret configs
 - `src/main/kotlin/Application.kt` main app configuration including handlers, servers, messaging, etc.
 - `settings.gradle.kts` change project name
 - `build.gradle.kts` change artifact name

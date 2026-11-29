@@ -1,6 +1,5 @@
 package encore.backstage.command.core
 
-import detailedDateFormatter
 import encore.backstage.command.Command
 import encore.backstage.command.types.Argument
 import encore.backstage.command.types.ArgumentInputs
@@ -9,7 +8,8 @@ import encore.backstage.command.types.CommandResult
 import encore.session.SessionSubunit
 import encore.session.UserSession
 import encore.time.TimeCenter
-import game.context.ServerContext
+import encore.time.detailedDateFormatter
+import game.core.context.ServerContext
 
 /**
  * Command to list the active sessions of [SessionSubunit].
