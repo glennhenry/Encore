@@ -10,7 +10,7 @@ The framework is primarily created for private server development. It includes r
 
 An empty documentation site is also available to write reverse engineering findings.
 
-Encore [version info](https://github.com/glennhenry/Encore/blob/main/src/main/kotlin/encore/EncoreIdentity.kt): `1.4.1 (First award show)`
+Encore [version info](https://github.com/glennhenry/Encore/blob/main/src/main/kotlin/encore/EncoreIdentity.kt): `1.5.0 (First award show)`
 
 ```
 readme template
@@ -60,30 +60,32 @@ Replace 4 images:
 
 # Server Manual
 
-This guide assumes default settings set from the `venue.xml` file.
-
 ## Requirements
 
-- **Java 25+**
-- **MongoDB v8.0+**
-- **Node v18.20.8 or v20.3.0, v22.0.0+** (only for docs)
+This server can be run on any platform. To run the server, you need to install:
+
+- **Java 27** ([JDK 27 Oracle](https://www.oracle.com/java/technologies/javase/jdk27-archive-downloads.html)).
+- **MongoDB Community Edition v9.0+** ([MongoDB](https://www.mongodb.com/try/download/community)).
 
 ## Setup
 
-To run the server, ensure MongoDB is running on `mongodb://localhost:27017`. Then, run the following command:
+This guide assumes default settings set from the `venue.xml` file.
+
+1. Before running the server, ensure MongoDB is running on `mongodb://localhost:27017`
+2. Run the server with the command:
 
 ```bash
 .\gradlew run
 ```
 
-- File and API server runs on `127.0.0.1:8080`
+- HTTP server runs on `127.0.0.1:8080`
 - Socket server runs on `127.0.0.1:7777`
 
 You can also run the server from IntelliJ IDE run plugin on `Application.kt`.
 
 ## Build
 
-To build the server, simply run the `build.bat/sh` script. Output will be in `deploy/`. Run the deployment server using `java -jar encore.jar`.
+To build the server, simply run the `build.bat/sh` script. Relevant assets will be copied and output will be in `deploy/`. Run the deployment server using `java -jar encore.jar`.
 
 For manual build:
 
@@ -101,7 +103,7 @@ Every variables can be overriden from OS environment variables. For example, in 
 
 ```ps1
 $env:ENCORE_DEVMODE = "false"
-$env:ENCORE_SERVER_PORT = "1234"
+$env:ENCORE_SERVER_HOST = "127.0.0.1"
 java -jar encore.jar
 ```
 
@@ -119,7 +121,11 @@ Exclusive to `127.0.0.1:8080/backstage` (open image to see it larger):
 
 Empty documentation template ([built with Starlight](https://starlight.astro.build/), based on [sl-obsidian-starter](https://github.com/glennhenry/sl-obsidian-starter)) is available on `docs/`
 
-To run the website locally on development mode:
+To run the documentation website, you need to install:
+
+- **Node v18.20.8 or v20.3.0, v22.0.0+**
+
+Run the website locally on development mode by:
 
 ```bash
 cd docs
@@ -191,13 +197,16 @@ description: example
 │   │   ├── EncoreConfig.kt         # Encore configuration
 │   │   └── EncoreIdentity.kt       # Encore version and flavor metadata
 │   ├── game/                       # Game server implementation source
-│   │   ├── config/                 # User-defined configuration
-│   │   ├── context/                # Context objects definition
-│   │   ├── mongo/                  # Defines mongo collection
-│   │   ├── routes/                 # Defines application routes
-│   │   ├── GameIdentity.kt         # Implementation version and flavor metadata
-│   │   ├── Globals.kt              # Global application constants
-│   │   └── RealPlayerCreationFactory.kt # Player state factory
+│   │   ├── GameIdentity.kt                   # Implementation version and flavor metadata
+│   │   ├── Globals.kt                        # Global application constants
+│   │   └── core/                             # User-defined configuration
+│   │       ├── config/                       # User-defined configuration
+│   │       ├── context/                      # Context objects definition
+│   │       ├── mongo/                        # Defines mongo collection
+│   │       ├── routes/                       # Defines application routes
+│   │       └── RealPlayerCreationFactory.kt  # Player state factory
+│   │
+│   │
 │   └── Application.kt              # Application entry point and wiring
 │
 ├── src/test/kotlin/

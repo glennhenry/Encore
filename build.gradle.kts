@@ -7,6 +7,10 @@ plugins {
     alias(libs.plugins.kotlin.plugin.serialization)
 }
 
+kotlin {
+    jvmToolchain(27)
+}
+
 group = "dev.encore"
 version = "1.4.1"
 
