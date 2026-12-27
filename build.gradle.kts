@@ -12,7 +12,7 @@ kotlin {
 }
 
 group = "dev.encore"
-version = "1.5.3"
+version = "0.0.1"
 
 application {
     mainClass = "ApplicationKt"

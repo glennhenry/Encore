@@ -214,6 +214,10 @@ fun gameReference() {
 fun GameStageInitContext.lifecycleHooks() {
     // register player lifecycle hooks...
 
+    hook(PlayerLifecycle.OnIdentified, "On identified") { serverContext, connection ->
+        serverContext.subunits.presence.markOnline(connection.playerId, connection)
+    }
+
     hook(PlayerLifecycle.OnReceive, "Update activity") { serverContext, connection ->
         serverContext.subunits.presence.updateLastActivity(connection.playerId)
     }
